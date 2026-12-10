@@ -1152,7 +1152,7 @@ window.logoutEGA = logoutEGA;
     <div class="sn-foot">
       <button onclick="openManual()">📖 사용법</button>
       <button onclick="openUpdates()">🆕 업데이트 내역</button>
-      <div id="build-stamp">BUILD 251210-A · 두 번 누르면 맨 위로</div>
+      <div id="build-stamp">BUILD 251210-B · 두 번 누르면 맨 위로</div>
     </div>
   </aside>
 
@@ -5074,7 +5074,9 @@ function toggleTools(force){
 document.addEventListener('click', e => { if (!e.target.closest('.tn-menu')) toggleTools(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeManual(); toggleTools(false); const u = document.getElementById('upd-modal'); if (u) u.hidden = true; } });
 // 리뷰 목록·빈 곳을 두 번 누르면 맨 위로 (버튼·입력칸은 제외). 팝업 안이면 팝업 목록을, 아니면 화면을 올림
-document.addEventListener('dblclick', e => {
+// 카드는 첫 번째 클릭에 다시 그려져 dblclick이 안 오므로, 연속 두 번째 클릭(detail 2)으로 판단
+document.addEventListener('click', e => {
+  if (e.detail !== 2) return;
   const t = e.target;
   if (!(t instanceof Element) || t.closest('button, a, input, select, textarea, label, summary, [contenteditable="true"]')) return;
   let box = null;
@@ -5085,7 +5087,7 @@ document.addEventListener('dblclick', e => {
   if (!box && window.scrollY <= 0) return;
   const sel = window.getSelection(); if (sel) sel.removeAllRanges();   // 두 번 누를 때 잡힌 단어 선택 해제
   (box || window).scrollTo({ top: 0, behavior: 'smooth' });
-});
+}, true);
 
 // 업데이트 내역 (광고 대시보드의 Action Log처럼, 바뀐 점을 팀이 볼 수 있게)
 const CHANGELOG = [
